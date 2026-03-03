@@ -1,0 +1,50 @@
+:root {
+    --primary-color: #1B5E20;
+    --secondary-color: #2E7D32;
+    --accent-color: #A5D6A7;
+    --bg-color: #FFFFFF;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.card {
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background-color: var(--secondary-color);
+    color: white;
+}

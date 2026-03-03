@@ -1,0 +1,7 @@
+nohup: ignoring input
+Watching for file changes with StatReloader
+[03/Mar/2026 14:43:00] "GET / HTTP/1.1" 200 4058
+[03/Mar/2026 14:43:00] "GET /static/css/style.css HTTP/1.1" 200 963
+Not Found: /favicon.ico
+[03/Mar/2026 14:43:00] "GET /favicon.ico HTTP/1.1" 404 4480
+[03/Mar/2026 14:43:12] "GET /signup/tutor/ HTTP/1.1" 200 7440

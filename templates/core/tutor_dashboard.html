@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-secondary border-bottom pb-2">Tutor Dashboard</h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-secondary text-white">
+                <h4 class="mb-0">Your Profile Status</h4>
+            </div>
+            <div class="card-body text-center p-5">
+                {% if profile %}
+                {% if profile.status == 'Verified' %}
+                <div class="text-success mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor"
+                        class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                        <path
+                            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                    </svg>
+                </div>
+                <h3 class="text-success">You are a Verified Tutor!</h3>
+                <p class="lead mt-3">Your profile is currently visible to all searching students.</p>
+                <hr class="w-50 mx-auto my-4">
+                <div class="text-start p-3 bg-light rounded" style="max-width: 500px; margin: 0 auto;">
+                    <p><strong>Subjects:</strong> {{ profile.subjects }}</p>
+                    <p><strong>Location:</strong> {{ profile.location }}</p>
+                    <p><strong>Experience:</strong> {{ profile.experience }} years</p>
+                    <p class="mb-0"><strong>Qualification:</strong> {{ profile.qualification }}</p>
+                </div>
+                {% elif profile.status == 'Pending' %}
+                <div class="text-warning mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor"
+                        class="bi bi-hourglass-split" viewBox="0 0 16 16">
+                        <path
+                            d="M2.5 15a.5.5 0 1 1 0-1h1v-1a4.5 4.5 0 0 1 2.557-4.06c.29-.139.443-.377.443-.59v-.7c0-.213-.154-.451-.443-.59A4.5 4.5 0 0 1 3.5 3V2h-1a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-1v1a4.5 4.5 0 0 1-2.557 4.06c-.29.139-.443.377-.443.59v.7c0 .213.154.451.443.59A4.5 4.5 0 0 1 12.5 14v1h1a.5.5 0 0 1 0 1h-11zm2-13v1c0 .537.12 1.045.337 1.524a3.5 3.5 0 0 0 1.944 1.838c.642.311 1.219.99 1.219 1.815v.7c0 .825-.577 1.504-1.219 1.815a3.5 3.5 0 0 0-1.944 1.838A3.5 3.5 0 0 0 4.5 14v1h7v-1c0-.537-.12-1.045-.337-1.524a3.5 3.5 0 0 0-1.944-1.838c-.642-.311-1.219-.99-1.219-1.815v-.7c0-.825.577-1.504 1.219-1.815a3.5 3.5 0 0 0 1.944-1.838A3.5 3.5 0 0 0 11.5 3V2h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-warning">Verification Pending</h3>
+                <p class="lead mt-3">An admin is reviewing your uploaded documents and details. Please wait for
+                    approval.</p>
+                <p class="text-muted">You will be visible in search results once approved.</p>
+                {% else %}
+                <div class="text-danger mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor"
+                        class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+                        <path
+                            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z" />
+                    </svg>
+                </div>
+                <h3 class="text-danger">Verification Rejected</h3>
+                <p class="lead mt-3">Unfortunately, your application was rejected. Please contact support to resolve any
+                    issues or update your documents.</p>
+                {% endif %}
+                {% else %}
+                <p class="lead">Profile details not found. Please contact support.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary border-bottom pb-2">Student Dashboard</h2>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 bg-light p-3">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label for="q" class="form-label fw-bold">Subject</label>
+                    <input type="text" class="form-control form-control-lg" id="q" name="q" value="{{ query }}"
+                        placeholder="e.g. Mathematics, Physics">
+                </div>
+                <div class="col-md-5">
+                    <label for="location" class="form-label fw-bold">Location</label>
+                    <input type="text" class="form-control form-control-lg" id="location" name="location"
+                        value="{{ location }}" placeholder="e.g. New York, Online">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-secondary btn-lg">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h4 class="mb-3">Verified Tutors</h4>
+        {% if tutors %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for profile in tutors %}
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0" style="border-top: 4px solid var(--accent-color);">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ profile.user.get_full_name|default:profile.user.username }}</h5>
+                        <span class="badge bg-success mb-2">Verified Tutor</span>
+                        <p class="card-text text-muted small"><i class="bi bi-geo-alt-fill"></i> {{ profile.location }}
+                        </p>
+                        <hr>
+                        <p class="mb-1"><strong>Subjects:</strong> <br>{{ profile.subjects }}</p>
+                        <p class="mb-1"><strong>Experience:</strong> {{ profile.experience }} years</p>
+                        <p class="mb-0"><strong>Qualification:</strong> {{ profile.qualification }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 pt-0">
+                        <button class="btn btn-outline-primary w-100">Contact Tutor</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            No verified tutors found matching your criteria. Try adjusting your search!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
